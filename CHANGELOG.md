@@ -14,5 +14,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Morse encoding for letters and digits that drops any character Morse has no code for
 - Four style presets (Bold & Blocky, Delicate & Thin, Retro Terminal, Playful) and seven color themes
 - Shared drawing helpers for centered rows, symbol sequences and hexagon capsules
+- Grid rows and pixel matrix layouts
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
