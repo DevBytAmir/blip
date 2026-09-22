@@ -10,5 +10,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Readme, Apache 2.0 license, changelog and Git ignore rules
+- A Vite, React and TypeScript app with Vitest and Testing Library
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
