@@ -15,5 +15,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Four style presets (Bold & Blocky, Delicate & Thin, Retro Terminal, Playful) and seven color themes
 - Shared drawing helpers for centered rows, symbol sequences and hexagon capsules
 - Grid rows and pixel matrix layouts
+- Honeycomb capsules layout
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
