@@ -16,5 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shared drawing helpers for centered rows, symbol sequences and hexagon capsules
 - Grid rows and pixel matrix layouts
 - Honeycomb capsules layout
+- Barcode bars layout, with dashes wider than dots
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
