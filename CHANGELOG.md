@@ -11,5 +11,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Readme, Apache 2.0 license, changelog and Git ignore rules
 - A Vite, React and TypeScript app with Vitest and Testing Library
+- Morse encoding for letters and digits that drops any character Morse has no code for
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
