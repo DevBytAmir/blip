@@ -20,5 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Concentric circles and orbiting ellipses layouts, with one ring per letter
 - Radial spokes layout around a center hub
 - Single spiral layout that grows outward
+- Wave line layout
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
