@@ -17,5 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Grid rows and pixel matrix layouts
 - Honeycomb capsules layout
 - Barcode bars layout, with dashes wider than dots
+- Concentric circles and orbiting ellipses layouts, with one ring per letter
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
