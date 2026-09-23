@@ -36,5 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Git ignores the TypeScript build output
+- A dark visual style, with the page grouped into labeled sections
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
