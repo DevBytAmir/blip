@@ -22,5 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Single spiral layout that grows outward
 - Wave line layout
 - One renderer for each of the nine layouts, looked up by its id
+- Avatar preview with a square, circle or rounded square frame
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
