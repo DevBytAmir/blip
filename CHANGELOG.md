@@ -30,5 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shareable links that keep the whole design in the URL
 - Saved designs kept in the browser's local storage
 - Export as SVG or as PNG at a chosen resolution, or copy the PNG to the clipboard
+- The full app on one page: word, preview, customize tabs, fine-tune, randomize, export and saved designs
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
