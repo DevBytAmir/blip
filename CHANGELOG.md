@@ -23,5 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Wave line layout
 - One renderer for each of the nine layouts, looked up by its id
 - Avatar preview with a square, circle or rounded square frame
+- Word input that notes dropped characters and warns when a word looks cramped in the chosen layout
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
