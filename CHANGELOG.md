@@ -26,5 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Word input that notes dropped characters and warns when a word looks cramped in the chosen layout
 - Style, color and layout pickers on tabs that open in any order
 - Fine-tune controls for stroke width, spacing, rotation and frame shape
+- Randomize button that picks a style, color theme, layout and settings
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
