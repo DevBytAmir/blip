@@ -33,4 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The full app on one page: word, preview, customize tabs, fine-tune, randomize, export and saved designs
 - Tests, build and a GitHub Pages deploy on every push to main
 
+### Changed
+
+- Git ignores the TypeScript build output
+
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
