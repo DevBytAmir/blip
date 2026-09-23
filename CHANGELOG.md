@@ -27,5 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Style, color and layout pickers on tabs that open in any order
 - Fine-tune controls for stroke width, spacing, rotation and frame shape
 - Randomize button that picks a style, color theme, layout and settings
+- Shareable links that keep the whole design in the URL
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
