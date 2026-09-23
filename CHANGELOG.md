@@ -28,5 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fine-tune controls for stroke width, spacing, rotation and frame shape
 - Randomize button that picks a style, color theme, layout and settings
 - Shareable links that keep the whole design in the URL
+- Saved designs kept in the browser's local storage
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
