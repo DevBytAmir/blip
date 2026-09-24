@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Export as SVG or as PNG at a chosen resolution, or copy the PNG to the clipboard
 - The full app on one page: word, preview, customize tabs, fine-tune, randomize, export and saved designs
 - Tests, build and a GitHub Pages deploy on every push to main
+- Custom solid or gradient colors for the background and the mark
 
 ### Changed
 
