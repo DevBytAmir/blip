@@ -8,10 +8,14 @@ import GeometryPicker from "./components/GeometryPicker";
 import RandomizeButton from "./components/RandomizeButton";
 import SavedDesigns from "./components/SavedDesigns";
 import ExportPanel from "./components/ExportPanel";
+import ThemeToggle from "./components/ThemeToggle";
 import { STYLE_PRESETS } from "./presets/styles";
 import { decodeConfigFromHash, encodeConfigToHash } from "./urlState";
 import { saveDesign } from "./savedDesigns";
 import { DEFAULT_CONFIG, type FieldTouched, type MorseConfig, type StyleId } from "./types";
+
+type Theme = "dark" | "light";
+const THEME_STORAGE_KEY = "blip.theme";
 
 function readConfigFromLocation(): { config: MorseConfig; restoreFailed: boolean } {
   const hash = window.location.hash.replace(/^#c=/, "");
@@ -22,16 +26,35 @@ function readConfigFromLocation(): { config: MorseConfig; restoreFailed: boolean
     : { config: DEFAULT_CONFIG, restoreFailed: true };
 }
 
+function readInitialTheme(): Theme {
+  const stored = localStorage.getItem(THEME_STORAGE_KEY);
+  if (stored === "light" || stored === "dark") return stored;
+  try {
+    if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+      return "light";
+    }
+  } catch {
+    // matchMedia unavailable; fall through to the default.
+  }
+  return "dark";
+}
+
 export default function App() {
   const initial = useRef(readConfigFromLocation()).current;
   const [config, setConfig] = useState<MorseConfig>(initial.config);
   const [touched, setTouched] = useState<FieldTouched>({ strokeWidth: false, spacing: false });
   const [restoreFailed] = useState(initial.restoreFailed);
+  const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const svgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     window.history.replaceState(null, "", `#c=${encodeConfigToHash(config)}`);
   }, [config]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
 
   function applyConfigPatch(patch: Partial<MorseConfig>) {
     setConfig((prev) => {
@@ -49,6 +72,7 @@ export default function App() {
     <main className="app">
       <div className="app-header-row">
         <h1 className="app-header">Blip</h1>
+        <ThemeToggle theme={theme} onToggle={() => setTheme((t) => (t === "dark" ? "light" : "dark"))} />
       </div>
       {restoreFailed && (
         <p role="status" className="status-banner">

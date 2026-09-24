@@ -15,6 +15,18 @@
   -webkit-font-smoothing: antialiased;
 }
 
+:root[data-theme="light"] {
+  --bg: #f7f1e6;
+  --surface: #ffffff;
+  --surface-raised: #f0ebe0;
+  --border: #ddd3bf;
+  --text: #201a10;
+  --text-muted: #6b6152;
+  --accent: #b5540d;
+  --accent-text: #fff8f0;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px rgb(0 0 0 / 0.08);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -24,6 +36,18 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
+}
+
+body,
+.panel,
+.chip,
+button.action,
+button.primary,
+.text-input,
+select,
+input {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 main.app {

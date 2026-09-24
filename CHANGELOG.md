@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests, build and a GitHub Pages deploy on every push to main
 - Custom solid or gradient colors for the background and the mark
 - Fine-tune controls gray out when the current layout does not use them
+- Light and dark theme that follows the system setting and remembers a manual choice
 
 ### Changed
 

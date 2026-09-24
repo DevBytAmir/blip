@@ -7,6 +7,10 @@ beforeEach(() => {
   window.location.hash = "";
 });
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 test("typing a word updates the avatar preview", async () => {
   const user = userEvent.setup();
   render(<App />);
@@ -40,4 +44,45 @@ test("loading a corrupted shared link falls back to defaults with a notice inste
   render(<App />);
   expect(screen.getByText(/couldn't restore/i)).toBeInTheDocument();
   expect(screen.getByTestId("avatar-svg")).toBeInTheDocument();
+});
+
+test("defaults to light mode when the OS prefers light and nothing is stored", () => {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query === "(prefers-color-scheme: light)",
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+
+  render(<App />);
+  expect(document.documentElement.dataset.theme).toBe("light");
+});
+
+test("defaults to dark mode when the OS does not prefer light and nothing is stored", () => {
+  render(<App />);
+  expect(document.documentElement.dataset.theme).toBe("dark");
+});
+
+test("a stored theme preference overrides the OS preference", () => {
+  localStorage.setItem("blip.theme", "dark");
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query === "(prefers-color-scheme: light)",
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+
+  render(<App />);
+  expect(document.documentElement.dataset.theme).toBe("dark");
+});
+
+test("theme toggle switches the page between dark and light and remembers the choice", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  expect(document.documentElement.dataset.theme).toBe("dark");
+
+  await user.click(screen.getByRole("button", { name: /light mode/i }));
+  expect(document.documentElement.dataset.theme).toBe("light");
+  expect(localStorage.getItem("blip.theme")).toBe("light");
 });
