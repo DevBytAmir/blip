@@ -40,5 +40,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Git ignores the TypeScript build output
 - A dark visual style, with the page grouped into labeled sections
 - Every panel shows at once in a two-column layout instead of tabs, with a new monospace look
+- PNG export takes a custom size from 64 to 4096 pixels, in place of the image copy button
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
