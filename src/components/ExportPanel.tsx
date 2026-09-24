@@ -11,7 +11,15 @@ function clampResolution(value: number): number {
   return Math.min(MAX_RESOLUTION, Math.max(MIN_RESOLUTION, Math.round(value)));
 }
 
-export default function ExportPanel({ svgRef }: { svgRef: RefObject<SVGSVGElement> }) {
+export default function ExportPanel({
+  svgRef,
+  onShare,
+  shareStatus = "idle",
+}: {
+  svgRef: RefObject<SVGSVGElement>;
+  onShare?: () => void;
+  shareStatus?: "idle" | "copied" | "failed";
+}) {
   const [resolution, setResolution] = useState<number>(512);
   const [isCustom, setIsCustom] = useState(false);
   const [customResolution, setCustomResolution] = useState(DEFAULT_CUSTOM_RESOLUTION);
@@ -80,7 +88,27 @@ export default function ExportPanel({ svgRef }: { svgRef: RefObject<SVGSVGElemen
         >
           Download SVG
         </button>
+
+        {onShare && (
+          <button
+            type="button"
+            className="action"
+            onClick={onShare}
+            aria-label="Share: copy a link to this exact design"
+          >
+            Share
+          </button>
+        )}
       </div>
+
+      {shareStatus === "copied" && (
+        <p role="status" className="status-message">Link copied to clipboard.</p>
+      )}
+      {shareStatus === "failed" && (
+        <p role="status" className="status-message">
+          Couldn't copy the link -- copy it from the address bar instead.
+        </p>
+      )}
     </div>
   );
 }

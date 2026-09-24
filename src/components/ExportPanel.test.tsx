@@ -66,3 +66,24 @@ test("clamps a custom resolution above the maximum down to 4096", async () => {
 
   expect(customInput.value).toBe("4096");
 });
+
+test("when onShare is provided, the Share button sits in the same row as the download buttons", () => {
+  const ref = createRef<SVGSVGElement>();
+  render(
+    <ExportPanel svgRef={ref} onShare={() => {}} shareStatus="idle" />
+  );
+  const shareButton = screen.getByRole("button", { name: /^share/i });
+  const downloadButton = screen.getByRole("button", { name: /download png/i });
+  expect(shareButton.parentElement).toBe(downloadButton.parentElement);
+});
+
+test("shows a confirmation message when shareStatus is copied", () => {
+  const ref = createRef<SVGSVGElement>();
+  render(<ExportPanel svgRef={ref} onShare={() => {}} shareStatus="copied" />);
+  expect(screen.getByText(/copied/i)).toBeInTheDocument();
+});
+
+test("does not render a Share button when onShare is not provided", () => {
+  render(<TestHarness />);
+  expect(screen.queryByRole("button", { name: /^share/i })).toBeNull();
+});

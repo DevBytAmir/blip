@@ -46,6 +46,29 @@ test("loading a corrupted shared link falls back to defaults with a notice inste
   expect(screen.getByTestId("avatar-svg")).toBeInTheDocument();
 });
 
+test("clicking Share copies the current URL and shows a confirmation", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  const user = userEvent.setup();
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: /^share/i }));
+
+  expect(writeText).toHaveBeenCalledWith(window.location.href);
+  expect(await screen.findByText(/copied/i)).toBeInTheDocument();
+});
+
+test("clicking Share fails soft with a notice when the clipboard write rejects", async () => {
+  const writeText = vi.fn().mockRejectedValue(new Error("denied"));
+  const user = userEvent.setup();
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: /^share/i }));
+
+  expect(await screen.findByText(/couldn't copy the link/i)).toBeInTheDocument();
+});
+
 test("defaults to light mode when the OS prefers light and nothing is stored", () => {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: query === "(prefers-color-scheme: light)",

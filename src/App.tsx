@@ -44,6 +44,7 @@ export default function App() {
   const [config, setConfig] = useState<MorseConfig>(initial.config);
   const [touched, setTouched] = useState<FieldTouched>({ strokeWidth: false, spacing: false });
   const [restoreFailed] = useState(initial.restoreFailed);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -66,6 +67,15 @@ export default function App() {
       }
       return next;
     });
+  }
+
+  async function handleCopyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
   }
 
   return (
@@ -117,7 +127,7 @@ export default function App() {
 
           <section className="panel" aria-labelledby="export-heading">
             <h2 id="export-heading" className="panel-heading">Export</h2>
-            <ExportPanel svgRef={svgRef} />
+            <ExportPanel svgRef={svgRef} onShare={handleCopyLink} shareStatus={copyStatus} />
           </section>
 
           <section className="panel" aria-labelledby="saved-heading">
