@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import AvatarPreview from "./components/AvatarPreview";
 import TextInput from "./components/TextInput";
-import StepTabs from "./components/StepTabs";
+import StylePicker from "./components/StylePicker";
 import FineTunePanel from "./components/FineTunePanel";
+import ColorPanel from "./components/ColorPanel";
+import GeometryPicker from "./components/GeometryPicker";
 import RandomizeButton from "./components/RandomizeButton";
 import SavedDesigns from "./components/SavedDesigns";
 import ExportPanel from "./components/ExportPanel";
@@ -45,57 +47,73 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1 className="app-header">Blip</h1>
+      <div className="app-header-row">
+        <h1 className="app-header">Blip</h1>
+      </div>
       {restoreFailed && (
         <p role="status" className="status-banner">
           Couldn't restore that link, showing defaults instead.
         </p>
       )}
 
-      <section className="field panel" aria-label="Word">
-        <TextInput
-          value={config.text}
-          onChange={(text) => applyConfigPatch({ text })}
-          geometry={config.geometry}
-        />
-      </section>
+      <div className="app-layout">
+        <div className="app-panels">
+          <section className="field word-banner" aria-label="Word">
+            <TextInput
+              value={config.text}
+              onChange={(text) => applyConfigPatch({ text })}
+              geometry={config.geometry}
+            />
+          </section>
 
-      <AvatarPreviewWithRef config={config} svgRef={svgRef} />
+          <section className="panel" aria-labelledby="geometry-heading">
+            <h2 id="geometry-heading" className="panel-heading">Geometry</h2>
+            <GeometryPicker
+              value={config.geometry}
+              onChange={(geometry) => applyConfigPatch({ geometry })}
+            />
+          </section>
 
-      <section className="panel" aria-labelledby="customize-heading">
-        <h2 id="customize-heading" className="panel-heading">Customize</h2>
-        <StepTabs config={config} onConfigChange={applyConfigPatch} />
-      </section>
+          <section className="panel" aria-labelledby="style-heading">
+            <h2 id="style-heading" className="panel-heading">Style</h2>
+            <div className="fine-tune">
+              <StylePicker value={config.style} onChange={(style) => applyConfigPatch({ style })} />
+              <FineTunePanel
+                config={config}
+                onConfigChange={applyConfigPatch}
+                onTouchedChange={(patch) => setTouched((prev) => ({ ...prev, ...patch }))}
+              />
+            </div>
+          </section>
 
-      <section className="panel" aria-labelledby="finetune-heading">
-        <h2 id="finetune-heading" className="panel-heading">Fine-tune</h2>
-        <FineTunePanel
-          config={config}
-          onConfigChange={applyConfigPatch}
-          onTouchedChange={(patch) => setTouched((prev) => ({ ...prev, ...patch }))}
-        />
-      </section>
+          <section className="panel" aria-labelledby="color-heading">
+            <h2 id="color-heading" className="panel-heading">Color</h2>
+            <ColorPanel config={config} onConfigChange={applyConfigPatch} />
+          </section>
 
-      <section className="panel button-row" aria-label="Quick actions">
-        <RandomizeButton onRandomize={applyConfigPatch} />
-        <button
-          type="button"
-          className="action"
-          onClick={() => saveDesign(config.text || "Untitled", config)}
-        >
-          Save design
-        </button>
-      </section>
+          <section className="panel" aria-labelledby="export-heading">
+            <h2 id="export-heading" className="panel-heading">Export</h2>
+            <ExportPanel svgRef={svgRef} />
+          </section>
 
-      <section className="panel" aria-labelledby="export-heading">
-        <h2 id="export-heading" className="panel-heading">Export</h2>
-        <ExportPanel svgRef={svgRef} />
-      </section>
+          <section className="panel" aria-labelledby="saved-heading">
+            <h2 id="saved-heading" className="panel-heading">Your designs</h2>
+            <button
+              type="button"
+              className="action save-design-button"
+              onClick={() => saveDesign(config.text || "Untitled", config)}
+            >
+              Save design
+            </button>
+            <SavedDesigns onSelect={(saved) => setConfig(saved)} />
+          </section>
+        </div>
 
-      <section className="panel" aria-labelledby="saved-heading">
-        <h2 id="saved-heading" className="panel-heading">Your designs</h2>
-        <SavedDesigns onSelect={(saved) => setConfig(saved)} />
-      </section>
+        <div className="app-preview-column">
+          <AvatarPreviewWithRef config={config} svgRef={svgRef} />
+          <RandomizeButton onRandomize={applyConfigPatch} />
+        </div>
+      </div>
     </main>
   );
 }

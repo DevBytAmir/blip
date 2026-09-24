@@ -22,10 +22,17 @@ test("manually changing stroke width then switching style keeps the manual value
   const slider = screen.getByLabelText(/stroke width/i);
   fireEvent.change(slider, { target: { value: "15" } });
 
-  await user.click(screen.getByRole("tab", { name: /^style$/i }));
   await user.click(screen.getByRole("button", { name: /playful/i }));
 
   expect((screen.getByLabelText(/stroke width/i) as HTMLInputElement).value).toBe("15");
+});
+
+test("style, color, and geometry panels are all visible at once, with no tab switching", () => {
+  render(<App />);
+  expect(screen.getByRole("group", { name: /^style$/i })).toBeInTheDocument();
+  expect(screen.getByRole("group", { name: /^color$/i })).toBeInTheDocument();
+  expect(screen.getByRole("group", { name: /^geometry$/i })).toBeInTheDocument();
+  expect(screen.queryByRole("tab")).toBeNull();
 });
 
 test("loading a corrupted shared link falls back to defaults with a notice instead of crashing", () => {
