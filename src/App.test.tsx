@@ -46,6 +46,14 @@ test("loading a corrupted shared link falls back to defaults with a notice inste
   expect(screen.getByTestId("avatar-svg")).toBeInTheDocument();
 });
 
+test("clicking Keep this one immediately shows it in the stash list", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.type(screen.getByRole("textbox"), "COOL");
+  await user.click(screen.getByRole("button", { name: /^keep this one/i }));
+  expect(screen.getByRole("button", { name: /^cool$/i })).toBeInTheDocument();
+});
+
 test("clicking Share copies the current URL and shows a confirmation", async () => {
   const writeText = vi.fn().mockResolvedValue(undefined);
   const user = userEvent.setup();

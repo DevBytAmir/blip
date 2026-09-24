@@ -44,6 +44,7 @@ export default function App() {
   const [config, setConfig] = useState<MorseConfig>(initial.config);
   const [touched, setTouched] = useState<FieldTouched>({ strokeWidth: false, spacing: false });
   const [restoreFailed] = useState(initial.restoreFailed);
+  const [savedVersion, setSavedVersion] = useState(0);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -67,6 +68,11 @@ export default function App() {
       }
       return next;
     });
+  }
+
+  function handleSave() {
+    saveDesign(config.text || "Untitled", config);
+    setSavedVersion((v) => v + 1);
   }
 
   async function handleCopyLink() {
@@ -131,15 +137,16 @@ export default function App() {
           </section>
 
           <section className="panel" aria-labelledby="saved-heading">
-            <h2 id="saved-heading" className="panel-heading">Your designs</h2>
+            <h2 id="saved-heading" className="panel-heading">Stash</h2>
             <button
               type="button"
               className="action save-design-button"
-              onClick={() => saveDesign(config.text || "Untitled", config)}
+              onClick={handleSave}
+              aria-label="Keep this one: save it to your browser's stash"
             >
-              Save design
+              Keep this one
             </button>
-            <SavedDesigns onSelect={(saved) => setConfig(saved)} />
+            <SavedDesigns key={savedVersion} onSelect={(saved) => setConfig(saved)} />
           </section>
         </div>
 
