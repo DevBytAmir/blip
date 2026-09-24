@@ -71,7 +71,6 @@ export default function App() {
         <h2 id="finetune-heading" className="panel-heading">Fine-tune</h2>
         <FineTunePanel
           config={config}
-          touched={touched}
           onConfigChange={applyConfigPatch}
           onTouchedChange={(patch) => setTouched((prev) => ({ ...prev, ...patch }))}
         />
