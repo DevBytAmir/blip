@@ -45,4 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PNG export takes a custom size from 64 to 4096 pixels, in place of the image copy button
 - Keep this one saves the design to the stash, which shows it straight away
 
+### Fixed
+
+- Concentric circles and orbits no longer draw their closing gap as an extra dash
+
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
