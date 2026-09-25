@@ -47,6 +47,12 @@ test("loading a corrupted shared link falls back to defaults with a notice inste
   expect(screen.getByTestId("avatar-svg")).toBeInTheDocument();
 });
 
+test("a hash that isn't a Blip share link at all does not trigger the restore-failed banner", () => {
+  window.location.hash = "#some-other-fragment";
+  render(<App />);
+  expect(screen.queryByText(/couldn't restore/i)).toBeNull();
+});
+
 test("clicking Keep this one immediately shows it in the stash list", async () => {
   const user = userEvent.setup();
   render(<App />);

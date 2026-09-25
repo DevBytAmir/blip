@@ -18,7 +18,9 @@ type Theme = "dark" | "light";
 const THEME_STORAGE_KEY = "blip.theme";
 
 function readConfigFromLocation(): { config: MorseConfig; restoreFailed: boolean } {
-  const hash = window.location.hash.replace(/^#c=/, "");
+  const rawHash = window.location.hash;
+  if (!rawHash.startsWith("#c=")) return { config: DEFAULT_CONFIG, restoreFailed: false };
+  const hash = rawHash.slice(3);
   if (!hash) return { config: DEFAULT_CONFIG, restoreFailed: false };
   const decoded = decodeConfigFromHash(hash);
   return decoded
