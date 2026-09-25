@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Share button that copies a link to the current design
 - The word's dots and dashes show under the input
 - Layouts that would look cramped for the current word are dimmed in the picker
+- Undo button that brings back the design from before the last randomize
 
 ### Changed
 

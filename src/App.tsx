@@ -54,6 +54,7 @@ export default function App() {
   const [savedVersion, setSavedVersion] = useState(0);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
+  const [previousConfig, setPreviousConfig] = useState<MorseConfig | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const { letters } = useMemo(() => encodeMorse(config.text), [config.text]);
 
@@ -84,6 +85,18 @@ export default function App() {
       }
       return next;
     });
+  }
+
+  function handleRandomize(patch: Partial<MorseConfig>) {
+    setPreviousConfig(config);
+    applyConfigPatch(patch);
+  }
+
+  function handleUndo() {
+    if (previousConfig) {
+      setConfig(previousConfig);
+      setPreviousConfig(null);
+    }
   }
 
   function handleSave() {
@@ -169,7 +182,14 @@ export default function App() {
 
         <div className="app-preview-column">
           <AvatarPreviewWithRef config={config} svgRef={svgRef} />
-          <RandomizeButton onRandomize={applyConfigPatch} />
+          <div className="button-row">
+            <RandomizeButton onRandomize={handleRandomize} />
+            {previousConfig && (
+              <button type="button" className="action" onClick={handleUndo}>
+                Undo
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </main>

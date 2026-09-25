@@ -135,6 +135,29 @@ test("renders without crashing when localStorage.getItem throws", () => {
   });
   expect(() => render(<App />)).not.toThrow();
 });
+
+test("Randomize shows an Undo button that restores the previous config", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  expect(screen.queryByRole("button", { name: /^undo/i })).toBeNull();
+
+  const styleBefore = screen.getByRole("group", { name: /^style$/i }).querySelector(
+    '[aria-pressed="true"]'
+  )?.textContent;
+
+  await user.click(screen.getByRole("button", { name: /^randomize/i }));
+  expect(screen.getByRole("button", { name: /^undo/i })).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: /^undo/i }));
+
+  const styleAfterUndo = screen.getByRole("group", { name: /^style$/i }).querySelector(
+    '[aria-pressed="true"]'
+  )?.textContent;
+  expect(styleAfterUndo).toBe(styleBefore);
+  expect(screen.queryByRole("button", { name: /^undo/i })).toBeNull();
+});
+
 test("theme toggle switches the page between dark and light and remembers the choice", async () => {
   const user = userEvent.setup();
   render(<App />);
