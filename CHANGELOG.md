@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fine-tune controls gray out when the current layout does not use them
 - Light and dark theme that follows the system setting and remembers a manual choice
 - Share button that copies a link to the current design
+- The word's dots and dashes show under the input
 
 ### Changed
 
