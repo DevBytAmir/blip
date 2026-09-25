@@ -57,5 +57,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The theme still works when the browser blocks local storage
 - A page link with an unrelated fragment no longer shows the restore error
 - The preview no longer attaches its export reference again on every render
+- Randomize keeps its stroke width and spacing instead of the new style's defaults
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main

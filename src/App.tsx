@@ -73,8 +73,12 @@ export default function App() {
       const next = { ...prev, ...patch };
       if (patch.style) {
         const preset = STYLE_PRESETS[patch.style as StyleId];
-        if (!touched.strokeWidth) next.strokeWidth = preset.strokeWidth;
-        if (!touched.spacing) next.spacing = preset.spacing;
+        if (!touched.strokeWidth && patch.strokeWidth === undefined) {
+          next.strokeWidth = preset.strokeWidth;
+        }
+        if (!touched.spacing && patch.spacing === undefined) {
+          next.spacing = preset.spacing;
+        }
       }
       return next;
     });

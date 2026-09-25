@@ -53,6 +53,20 @@ test("a hash that isn't a Blip share link at all does not trigger the restore-fa
   expect(screen.queryByText(/couldn't restore/i)).toBeNull();
 });
 
+test("Randomize's strokeWidth and spacing survive even though the patch also includes a style", async () => {
+  const user = userEvent.setup();
+  vi.spyOn(Math, "random").mockReturnValue(0.999999);
+  render(<App />);
+
+  await user.click(screen.getByRole("button", { name: /^randomize/i }));
+
+  const strokeWidth = (screen.getByLabelText(/stroke width/i) as HTMLInputElement).value;
+  // pickRandomConfig with Math.random() always at the top of its range picks
+  // strokeWidth 16, which no style preset uses -- if the style-preset reset
+  // clobbered it, this would instead be one of the presets' fixed values.
+  expect(strokeWidth).toBe("16");
+});
+
 test("clicking Keep this one immediately shows it in the stash list", async () => {
   const user = userEvent.setup();
   render(<App />);
