@@ -27,8 +27,12 @@ function readConfigFromLocation(): { config: MorseConfig; restoreFailed: boolean
 }
 
 function readInitialTheme(): Theme {
-  const stored = localStorage.getItem(THEME_STORAGE_KEY);
-  if (stored === "light" || stored === "dark") return stored;
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    // localStorage unavailable; fall through to OS preference / default.
+  }
   try {
     if (window.matchMedia("(prefers-color-scheme: light)").matches) {
       return "light";
@@ -55,7 +59,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // localStorage unavailable; the theme still applies for this session.
+    }
   }, [theme]);
 
   function applyConfigPatch(patch: Partial<MorseConfig>) {

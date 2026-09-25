@@ -9,6 +9,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 test("typing a word updates the avatar preview", async () => {
@@ -49,6 +50,7 @@ test("loading a corrupted shared link falls back to defaults with a notice inste
 test("clicking Keep this one immediately shows it in the stash list", async () => {
   const user = userEvent.setup();
   render(<App />);
+  await user.clear(screen.getByRole("textbox"));
   await user.type(screen.getByRole("textbox"), "COOL");
   await user.click(screen.getByRole("button", { name: /^keep this one/i }));
   expect(screen.getByRole("button", { name: /^cool$/i })).toBeInTheDocument();
@@ -107,6 +109,12 @@ test("a stored theme preference overrides the OS preference", () => {
   expect(document.documentElement.dataset.theme).toBe("dark");
 });
 
+test("renders without crashing when localStorage.getItem throws", () => {
+  vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+    throw new Error("storage disabled");
+  });
+  expect(() => render(<App />)).not.toThrow();
+});
 test("theme toggle switches the page between dark and light and remembers the choice", async () => {
   const user = userEvent.setup();
   render(<App />);

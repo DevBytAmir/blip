@@ -54,5 +54,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Saving and listing designs no longer crash when the browser blocks local storage
 - The stash reads local storage once when it opens instead of on every render
 - PNG export shows a preparing message and says when it fails instead of failing silently
+- The theme still works when the browser blocks local storage
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
