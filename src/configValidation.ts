@@ -21,6 +21,7 @@ function isValidFill(value: unknown): value is FillDef {
     return (
       isFiniteNumber(v.angle) &&
       Array.isArray(v.stops) &&
+      v.stops.length >= 2 &&
       v.stops.every(
         (stop) =>
           typeof stop === "object" &&

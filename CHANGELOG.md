@@ -48,5 +48,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Concentric circles and orbits no longer draw their closing gap as an extra dash
+- A shared link or saved design with a one-stop gradient falls back instead of drawing wrong
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
