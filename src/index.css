@@ -285,6 +285,10 @@ main.app {
   border-color: var(--accent);
 }
 
+.chip-cramped {
+  opacity: 0.55;
+}
+
 .chip[aria-pressed="true"] {
   background: var(--accent);
   color: var(--accent-text);

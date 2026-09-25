@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { encodeMorse } from "./morse";
 import AvatarPreview from "./components/AvatarPreview";
 import TextInput from "./components/TextInput";
 import StylePicker from "./components/StylePicker";
@@ -54,6 +55,7 @@ export default function App() {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const svgRef = useRef<SVGSVGElement>(null);
+  const { letters } = useMemo(() => encodeMorse(config.text), [config.text]);
 
   useEffect(() => {
     window.history.replaceState(null, "", `#c=${encodeConfigToHash(config)}`);
@@ -125,6 +127,7 @@ export default function App() {
             <GeometryPicker
               value={config.geometry}
               onChange={(geometry) => applyConfigPatch({ geometry })}
+              letters={letters}
             />
           </section>
 

@@ -1,21 +1,8 @@
-import { encodeMorse, totalSymbolCount, type MorseLetter } from "../morse";
+import { encodeMorse } from "../morse";
+import { isLikelyCramped } from "../geometries/capabilities";
 import type { GeometryId } from "../types";
 
-const COMFORTABLE_SYMBOL_CAP: Record<GeometryId, number> = {
-  grid: 45,
-  pixel: 45,
-  honeycomb: 40,
-  circles: 24,
-  orbits: 24,
-  barcode: 70,
-  spokes: 60,
-  spiral: 70,
-  wave: 70,
-};
-
-export function isLikelyCramped(letters: MorseLetter[], geometry: GeometryId): boolean {
-  return totalSymbolCount(letters) > COMFORTABLE_SYMBOL_CAP[geometry];
-}
+export { isLikelyCramped };
 
 interface TextInputProps {
   value: string;
