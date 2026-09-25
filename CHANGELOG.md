@@ -52,5 +52,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A shared link or saved design with a one-stop gradient falls back instead of drawing wrong
 - Shared links work for words with non-Latin letters and emoji
 - Saving and listing designs no longer crash when the browser blocks local storage
+- The stash reads local storage once when it opens instead of on every render
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
