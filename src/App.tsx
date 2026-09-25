@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import AvatarPreview from "./components/AvatarPreview";
 import TextInput from "./components/TextInput";
 import StylePicker from "./components/StylePicker";
@@ -176,14 +176,16 @@ function AvatarPreviewWithRef({
   config: MorseConfig;
   svgRef: React.RefObject<SVGSVGElement>;
 }) {
+  const containerRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      const svg = node?.querySelector<SVGSVGElement>('[data-testid="avatar-svg"]');
+      if (svg) (svgRef as React.MutableRefObject<SVGSVGElement | null>).current = svg;
+    },
+    [svgRef]
+  );
+
   return (
-    <div
-      className="avatar-stage"
-      ref={(node) => {
-        const svg = node?.querySelector<SVGSVGElement>('[data-testid="avatar-svg"]');
-        if (svg) (svgRef as React.MutableRefObject<SVGSVGElement | null>).current = svg;
-      }}
-    >
+    <div className="avatar-stage" ref={containerRef}>
       <AvatarPreview config={config} />
     </div>
   );

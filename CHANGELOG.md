@@ -56,5 +56,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PNG export shows a preparing message and says when it fails instead of failing silently
 - The theme still works when the browser blocks local storage
 - A page link with an unrelated fragment no longer shows the restore error
+- The preview no longer attaches its export reference again on every render
 
 [Unreleased]: https://github.com/DevBytAmir/blip/commits/main
