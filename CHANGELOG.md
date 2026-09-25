@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Every panel shows at once in a two-column layout instead of tabs, with a new monospace look
 - PNG export takes a custom size from 64 to 4096 pixels, in place of the image copy button
 - Keep this one saves the design to the stash, which shows it straight away
+- The style, color, layout and frame ids are defined once and shared
 
 ### Fixed
 
