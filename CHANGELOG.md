@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-09-26
+
 ### Added
 
 - Readme, Apache 2.0 license, changelog and Git ignore rules
@@ -64,4 +66,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The preview no longer attaches its export reference again on every render
 - Randomize keeps its stroke width and spacing instead of the new style's defaults
 
-[Unreleased]: https://github.com/DevBytAmir/blip/commits/main
+[Unreleased]: https://github.com/DevBytAmir/blip/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/DevBytAmir/blip/releases/tag/v1.0.0
