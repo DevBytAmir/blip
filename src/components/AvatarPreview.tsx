@@ -64,6 +64,20 @@ function markToElement(mark: Mark, key: number, fillAttr: string): JSX.Element {
           transform={`rotate(${mark.rotation} ${mark.cx} ${mark.cy})`}
         />
       );
+    case "line":
+      return (
+        <line
+          key={key}
+          x1={mark.x1}
+          y1={mark.y1}
+          x2={mark.x2}
+          y2={mark.y2}
+          stroke={fillAttr}
+          strokeWidth={mark.strokeWidth}
+          strokeOpacity={mark.opacity}
+          strokeLinecap="round"
+        />
+      );
   }
 }
 

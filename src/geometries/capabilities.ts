@@ -23,6 +23,7 @@ const COMFORTABLE_SYMBOL_CAP: Record<GeometryId, number> = {
   spiral: 70,
   wave: 70,
   braille: 36,
+  constellation: 40,
   equalizer: 70,
 };
 

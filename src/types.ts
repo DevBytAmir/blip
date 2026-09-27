@@ -10,10 +10,10 @@ export const COLOR_THEME_IDS: ColorThemeId[] = [
 export type GeometryId =
   | "grid" | "circles" | "spokes" | "spiral" | "honeycomb"
   | "barcode" | "wave" | "orbits" | "pixel"
-  | "braille" | "equalizer";
+  | "braille" | "constellation" | "equalizer";
 export const GEOMETRY_IDS: GeometryId[] = [
   "grid", "circles", "spokes", "spiral", "honeycomb", "barcode", "wave", "orbits", "pixel",
-  "braille", "equalizer",
+  "braille", "constellation", "equalizer",
 ];
 
 export type FrameShape = "square" | "circle" | "rounded-square";

@@ -13,6 +13,7 @@ const GEOMETRY_LABELS: Record<GeometryId, string> = {
   orbits: "Orbiting Ellipses",
   pixel: "Pixel Matrix",
   braille: "Braille Grid",
+  constellation: "Constellation",
   equalizer: "Equalizer Bars",
 };
 
