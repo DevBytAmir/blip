@@ -23,6 +23,7 @@ const COMFORTABLE_SYMBOL_CAP: Record<GeometryId, number> = {
   spiral: 70,
   wave: 70,
   braille: 36,
+  equalizer: 70,
 };
 
 export function isLikelyCramped(letters: MorseLetter[], geometry: GeometryId): boolean {

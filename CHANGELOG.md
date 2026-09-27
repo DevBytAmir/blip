@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Braille Grid layout, which puts each letter in a two-column braille-style cell, with dots as small circles and dashes as large ones
+- Equalizer Bars layout, which draws every dot as a short bar and every dash as a tall one
 
 ## [1.0.0] - 2026-09-26
 
