@@ -37,6 +37,21 @@ test("dashArray has an even length so the trailing gap doesn't get reinterpreted
   }
 });
 
+test("outer rings are stroked thicker than inner rings for visual depth", () => {
+  const { letters } = encodeMorse("SOS");
+  const marks = renderCircles(letters, params);
+  const widths = marks.map((m) => (m.kind === "ring" ? m.strokeWidth : 0));
+  expect(widths[0]).toBeGreaterThan(widths[widths.length - 1]);
+});
+
+test("ring marks render with rounded line caps so dot/dash segments read clearly", () => {
+  const { letters } = encodeMorse("SOS");
+  const marks = renderCircles(letters, params);
+  for (const mark of marks) {
+    if (mark.kind === "ring") expect(mark.linecap).toBe("round");
+  }
+});
+
 test("ring radius never goes to zero or negative for very long input", () => {
   const { letters } = encodeMorse("THEQUICKBROWNFOXJUMPSOVERALAZYDOG");
   const marks = renderCircles(letters, params);

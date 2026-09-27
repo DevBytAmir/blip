@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Constellation layout, which places the symbols at scattered heights and joins them with thin lines
 - DNA Helix layout, which places the symbols on two twisting strands joined by rungs
 
+### Changed
+
+- Concentric Circles rings get thinner toward the center, and their dots and dashes have rounded ends
+
 ## [1.0.0] - 2026-09-26
 
 ### Added

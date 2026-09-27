@@ -22,12 +22,14 @@ function renderRingsBase(
     const dashArray: number[] = [];
 
     letter.symbols.forEach((symbol) => {
-      dashArray.push(symbol === "." ? unit : unit * 2.5, unit * 1.2);
+      dashArray.push(symbol === "." ? unit : unit * 2.5, unit * 1.8);
     });
     // A trailing pair (zero-length dash, full circumference gap) keeps the
     // array length even so SVG's odd-length dasharray duplication rule
     // doesn't shift parity and turn this closing gap into a visible dash.
     dashArray.push(0, circumference);
+
+    const taper = letters.length > 1 ? 1 - (i / (letters.length - 1)) * 0.4 : 1;
 
     return {
       kind: "ring",
@@ -35,9 +37,10 @@ function renderRingsBase(
       cy: size / 2,
       rx: r,
       ry: r * ellipseRatio,
-      strokeWidth: strokeWidth * 2,
+      strokeWidth: strokeWidth * 2 * taper,
       dashArray,
       rotation: rotatePerLetter ? (i * 180) / Math.max(1, letters.length) : rotation,
+      linecap: "round",
     };
   });
 }

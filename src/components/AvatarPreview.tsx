@@ -61,6 +61,7 @@ function markToElement(mark: Mark, key: number, fillAttr: string): JSX.Element {
           stroke={fillAttr}
           strokeWidth={mark.strokeWidth}
           strokeDasharray={mark.dashArray.join(" ")}
+          strokeLinecap={mark.linecap}
           transform={`rotate(${mark.rotation} ${mark.cx} ${mark.cy})`}
         />
       );
