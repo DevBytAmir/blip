@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Concentric Circles rings get thinner toward the center, and their dots and dashes have rounded ends
+- Wave Line joins its dots and dashes with a faint line, so the wave reads as one curve
 
 ## [1.0.0] - 2026-09-26
 
