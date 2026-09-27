@@ -15,7 +15,7 @@ Generate a minimal profile picture from any word using Morse code. Dots and dash
 ## Features
 
 - Type any word, watch it turn into Morse code live, dot/dash sequence shown right below the input
-- 9 layouts: grid rows, concentric circles, radial spokes, single spiral, honeycomb capsules, barcode bars, wave line, orbiting ellipses, pixel matrix
+- 10 layouts: grid rows, concentric circles, radial spokes, single spiral, honeycomb capsules, barcode bars, wave line, orbiting ellipses, pixel matrix, braille grid
 - Style presets and manual stroke width / spacing / rotation / frame shape controls (controls that don't apply to the current layout gray themselves out)
 - 7 color themes, or set fully custom solid/gradient colors for the background and mark
 - Randomize with one-step undo

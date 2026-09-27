@@ -7,6 +7,7 @@ import { renderCircles, renderOrbits } from "./rings";
 import { renderSpokes } from "./spokes";
 import { renderSpiral } from "./spiral";
 import { renderWave } from "./wave";
+import { renderBraille } from "./braille";
 
 export const GEOMETRY_RENDERERS: Record<GeometryId, GeometryRenderer> = {
   grid: renderGrid,
@@ -18,4 +19,5 @@ export const GEOMETRY_RENDERERS: Record<GeometryId, GeometryRenderer> = {
   spokes: renderSpokes,
   spiral: renderSpiral,
   wave: renderWave,
+  braille: renderBraille,
 };

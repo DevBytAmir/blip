@@ -12,6 +12,7 @@ const GEOMETRY_LABELS: Record<GeometryId, string> = {
   wave: "Wave Line",
   orbits: "Orbiting Ellipses",
   pixel: "Pixel Matrix",
+  braille: "Braille Grid",
 };
 
 export default function GeometryPicker({
