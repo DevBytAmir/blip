@@ -15,6 +15,7 @@ const GEOMETRY_LABELS: Record<GeometryId, string> = {
   braille: "Braille Grid",
   constellation: "Constellation",
   equalizer: "Equalizer Bars",
+  helix: "DNA Helix",
 };
 
 export default function GeometryPicker({

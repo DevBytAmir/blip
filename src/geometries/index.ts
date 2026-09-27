@@ -10,6 +10,7 @@ import { renderWave } from "./wave";
 import { renderBraille } from "./braille";
 import { renderConstellation } from "./constellation";
 import { renderEqualizer } from "./equalizer";
+import { renderHelix } from "./helix";
 
 export const GEOMETRY_RENDERERS: Record<GeometryId, GeometryRenderer> = {
   grid: renderGrid,
@@ -24,4 +25,5 @@ export const GEOMETRY_RENDERERS: Record<GeometryId, GeometryRenderer> = {
   braille: renderBraille,
   constellation: renderConstellation,
   equalizer: renderEqualizer,
+  helix: renderHelix,
 };
