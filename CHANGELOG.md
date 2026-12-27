@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Equalizer Bars layout, which draws every dot as a short bar and every dash as a tall one
 - Constellation layout, which places the symbols at scattered heights and joins them with thin lines
 - DNA Helix layout, which places the symbols on two twisting strands joined by rungs
+- A demo recording, a picture of all 13 layouts, and light and dark screenshots in the README
 
 ### Changed
 
