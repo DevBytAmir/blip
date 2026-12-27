@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-27
+
 ### Added
 
 - Braille Grid layout, which puts each letter in a two-column braille-style cell, with dots as small circles and dashes as large ones
@@ -86,5 +88,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The preview no longer attaches its export reference again on every render
 - Randomize keeps its stroke width and spacing instead of the new style's defaults
 
-[Unreleased]: https://github.com/DevBytAmir/blip/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/DevBytAmir/blip/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/DevBytAmir/blip/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/DevBytAmir/blip/releases/tag/v1.0.0
