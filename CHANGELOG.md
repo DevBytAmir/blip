@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The tests pass on Node 25 and later, where Node's own localStorage hid the one the tests use
+- Braille Grid keeps every cell inside the frame, wrapping long words onto more lines and shrinking them only if they still don't fit, instead of cutting off the outer cells
 
 ## [1.0.0] - 2026-09-26
 
