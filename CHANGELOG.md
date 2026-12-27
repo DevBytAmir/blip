@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Concentric Circles rings get thinner toward the center, and their dots and dashes have rounded ends
 - Wave Line joins its dots and dashes with a faint line, so the wave reads as one curve
 - CI and the GitHub Pages deploy run on Node 24 instead of Node 20, which reached end of life
+- Concentric Circles spreads each letter's dots and dashes around its whole ring, and each ring starts at a different angle, instead of bunching every letter into the same corner
 
 ### Fixed
 

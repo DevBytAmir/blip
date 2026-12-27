@@ -3,17 +3,17 @@ import { encodeMorse } from "../morse";
 
 const params = { size: 400, strokeWidth: 8, spacing: 2, rotation: 0 };
 
-test("renderCircles produces one ring per letter, un-rotated", () => {
+test("renderCircles produces one round ring per letter, each starting at a different angle", () => {
   const { letters } = encodeMorse("SOS");
   const marks = renderCircles(letters, params);
   expect(marks).toHaveLength(3);
   for (const mark of marks) {
     expect(mark.kind).toBe("ring");
-    if (mark.kind === "ring") {
-      expect(mark.rx).toBe(mark.ry);
-      expect(mark.rotation).toBe(0);
-    }
+    if (mark.kind === "ring") expect(mark.rx).toBe(mark.ry);
   }
+  const rotations = marks.map((m) => (m.kind === "ring" ? m.rotation : 0));
+  expect(rotations[0]).toBe(0);
+  expect(new Set(rotations).size).toBe(3);
 });
 
 test("renderOrbits produces one tilted ellipse per letter", () => {
@@ -60,5 +60,25 @@ test("ring radius never goes to zero or negative for very long input", () => {
       expect(mark.rx).toBeGreaterThan(0);
       expect(mark.ry).toBeGreaterThan(0);
     }
+  }
+});
+
+test("concentric circles spread each letter's symbols around the whole ring", () => {
+  const { letters } = encodeMorse("SOS");
+  const marks = renderCircles(letters, params);
+  for (const mark of marks) {
+    if (mark.kind !== "ring") continue;
+    const pattern = mark.dashArray.slice(0, -2).reduce((a, b) => a + b, 0);
+    expect(pattern).toBeCloseTo(2 * Math.PI * mark.rx, 6);
+  }
+});
+
+test("orbiting ellipses keep each letter's symbols close together", () => {
+  const { letters } = encodeMorse("SOS");
+  const marks = renderOrbits(letters, params);
+  for (const mark of marks) {
+    if (mark.kind !== "ring") continue;
+    const pattern = mark.dashArray.slice(0, -2).reduce((a, b) => a + b, 0);
+    expect(pattern).toBeLessThan(2 * Math.PI * mark.rx);
   }
 });
